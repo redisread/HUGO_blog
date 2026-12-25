@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://cos.jiahongw.com/uPic/channel_model_icon.png
-libraries:
-- katex
-- mathjax
+libraries: [katex]
 tags:
 - 极化码
 - 信道模型

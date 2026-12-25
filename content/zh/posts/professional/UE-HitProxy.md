@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://i.loli.net/2020/06/15/ivEDkwYhIQ5xVn7.png
-libraries:
-- katex
-- mathjax
+libraries: []
 tags:
 - c++
 - UE4

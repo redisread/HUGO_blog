@@ -1,8 +1,5 @@
 // 这是一个自定义的样式
-// 导入字体
-@import url('https://cdn.staticfile.org/lxgw-wenkai-webfont/1.6.0/style.css');
-@import url('https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.6.0/style.css');
-@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.0.0/style.css');
+// 字体：使用系统字体栈（data/font.toml），不再阻塞加载第三方中文 webfont
 
 // 设置自定义样式
 

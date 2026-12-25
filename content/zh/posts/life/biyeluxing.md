@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://i.loli.net/2021/06/23/bfAkG5v4X8qQpRD.jpg
-libraries:
-- katex
-- mathjax
+libraries: []
 tags:
 - 生活
 series:

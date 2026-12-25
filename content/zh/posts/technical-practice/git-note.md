@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://cos.jiahongw.com/uPic/VpfE08.jpg
-libraries:
-- katex
-- mathjax
+libraries: []
 tags:
 - git
 - 开发方法论

@@ -83,7 +83,8 @@ myname = "VictorHong"
 email = "wujiahong2013@gmail.com"
 whoami = """未来是无序的;智能是预测.
 It's different, I like at！"""
-bioImageUrl = "/images/whoami/VictorHongAvatar.png"  # 相对于 static 目录的路径
+bioImageUrl = "/images/whoami/avatar-320.webp"  # 优化后的头像（320px WebP）
+authorImageUrl = "/images/whoami/avatar-320.webp"  # 文章底部作者头像
 useGravatar = false
 location = "Shenzhen, China"
 organization = "Meituan"

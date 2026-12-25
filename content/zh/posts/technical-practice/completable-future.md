@@ -9,9 +9,7 @@ enableTocContent: false
 aliases:
   - /zh/posts/java/completablefuture/
 image: https://cos.jiahongw.com/uPic/java.png
-libraries:
-- katex
-- mathjax
+libraries: []
 tags:
 - java
 - CompletableFuture
