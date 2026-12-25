@@ -1382,7 +1382,7 @@ public class CallbackStyleExample {
 
 通常，设计和理解并发系统最好的方式是使用图形。我们将这种技术称**线程-管道** (box-and-channel)模型。
 
-<img src="https://cos.jiahongw.com/uPic/image-20211205170713764.png" alt="image-20211205170713764" style="zoom:50%;" />
+![image-20211205170713764](https://cos.jiahongw.com/uPic/image-20211205170713764.png)
 
 
 

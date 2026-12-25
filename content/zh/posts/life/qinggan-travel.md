@@ -13,7 +13,7 @@ enableTocContent: false
 tocPosition: inner
 author: VictorHong
 authorEmoji: 🪶
-authorImageUrl: https://cos.jiahongw.com/uPic/IMG_20240906_120551.JPG
+authorImageUrl:
 tocLevels:
   - h2
   - h3

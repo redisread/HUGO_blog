@@ -6,8 +6,25 @@
 {{- $class := .Get "class" | default "responsive-img" -}}
 
 {{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
-  {{- /* 外部 URL：不处理，直接输出 */ -}}
-  <img src="{{ $src }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy" decoding="async">
+  {{- $m := false -}}
+  {{- with hugo.Data.imgv -}}{{- $m = index . $src -}}{{- end -}}
+  {{- if $m -}}
+    {{- $v := $m.v -}}
+    {{- $default := $src -}}
+    {{- $full := $src -}}
+    {{- $srcset := slice -}}
+    {{- range $width := slice "480" "960" "1600" -}}
+      {{- with index $v $width -}}
+        {{- $srcset = $srcset | append (printf "%s %sw" . $width) -}}
+        {{- $default = . -}}
+        {{- $full = . -}}
+      {{- end -}}
+    {{- end -}}
+    <img src="{{ $default }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 769px) calc(100vw - 2rem), 800px"{{ end }} data-src="{{ $full }}" width="{{ $m.w }}" height="{{ $m.h }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy" decoding="async">
+  {{- else -}}
+    {{- /* 外部 URL：不在优化清单中，直接输出 */ -}}
+    <img src="{{ $src }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy" decoding="async">
+  {{- end -}}
 {{- else -}}
   {{- $res := $.Page.Resources.GetMatch $src -}}
   {{- if $res -}}

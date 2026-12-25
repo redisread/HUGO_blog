@@ -1,0 +1,32 @@
+{{- /* featuredImage shortcode: 覆盖主题实现，对已生成优化 WebP 的封面输出 srcset。 */ -}}
+{{ $imgSrc := false }}
+{{ $params := $.Page.Params }}
+
+{{ if $params.image }}
+  {{ $imgSrc = $params.image }}
+{{ else if $params.featured_image }}
+  {{ $imgSrc = (print "images/" $params.featured_image) }}
+{{ end }}
+
+{{ if $imgSrc }}
+  {{ $m := false }}
+  {{ with hugo.Data.imgv }}{{ $m = index . $imgSrc }}{{ end }}
+  <div class="featured-image__wrapper">
+    {{- if $m -}}
+      {{- $v := $m.v -}}
+      {{- $default := $imgSrc -}}
+      {{- $full := $imgSrc -}}
+      {{- $srcset := slice -}}
+      {{- range $width := slice "480" "960" "1600" -}}
+        {{- with index $v $width -}}
+          {{- $srcset = $srcset | append (printf "%s %sw" . $width) -}}
+          {{- $default = . -}}
+          {{- $full = . -}}
+        {{- end -}}
+      {{- end -}}
+      <img src="{{ $default }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 769px) 100vw, 800px"{{ end }} data-src="{{ $full }}" width="{{ $m.w }}" height="{{ $m.h }}" alt="{{ (.Get "alt") | default "Featured Image" }}" class="featured-image" decoding="async" style="width: {{ with (.Get "width") }}{{ . }}px{{ end }};height: {{ with (.Get "height") }}{{ . }}px{{ end }};">
+    {{- else -}}
+      <img src="{{ $imgSrc | relURL }}" alt="{{ (.Get "alt") | default "Featured Image" }}" class="featured-image" style="width: {{ with (.Get "width") }}{{ . }}px{{ end }};height: {{ with (.Get "height") }}{{ . }}px{{ end }};">
+    {{- end -}}
+  </div>
+{{ end }}
