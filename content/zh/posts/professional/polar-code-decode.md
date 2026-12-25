@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://raw.githubusercontent.com/redisread/Image/master/PolarCode/Decode/Decode-File.png
-libraries:
-- katex
-- mathjax
+libraries: [katex]
 tags:
 - 极化码
 series:
@@ -35,7 +33,7 @@ g\left( a,b,{ {u}*{s}} \right)={ {\left( -1 \right)}^{ { {u}* {s}}}}a+b
 $$
 
 
-其中，$a,b\in R,{ {u}_{s}}\in \left\{ 0,1 \right\}$。LLR的递归运算借助函数f和g表示如下：
+其中，$a,b\in R,{ {u}_{s}}\in \left\\{ 0,1 \right\\}$。LLR的递归运算借助函数f和g表示如下：
 
 $$
 \begin{align}

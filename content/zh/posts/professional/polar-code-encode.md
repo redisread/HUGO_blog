@@ -7,9 +7,7 @@ hideToc: false
 enableToc: true
 enableTocContent: false
 image: https://raw.githubusercontent.com/redisread/Image/master/PolarCode/Encode/logo.png
-libraries:
-- katex
-- mathjax
+libraries: [katex]
 tags:
 - 极化码
 series:
@@ -54,7 +52,7 @@ $$
 
 ## 比特混合
 
-假设通过错误概率进行极化码构造之后得到极化序列为$\left\{ 3,5,6,7,0,1,2,4 \right\}$ ，选择前面K个信道即$A=\left\{ 3,5,6,7\right\}$发送信息比特；另外的信道集合${A^{c}}=\left\{ 0,1,2,4\right\}$作为固定比特传输。设信息比特集合为$\left( {i_{0}},{i_{1}},{i_{2}},{i_{3}} \right)=\left( 1,1,1,1 \right)$，固定比特设置为0，则最终得到待编码的信息比特：
+假设通过错误概率进行极化码构造之后得到极化序列为$\left\\{ 3,5,6,7,0,1,2,4 \right\\}$ ，选择前面K个信道即$A=\left\\{ 3,5,6,7\right\\}$发送信息比特；另外的信道集合${A^{c}}=\left\\{ 0,1,2,4\right\\}$作为固定比特传输。设信息比特集合为$\left( {i_{0}},{i_{1}},{i_{2}},{i_{3}} \right)=\left( 1,1,1,1 \right)$，固定比特设置为0，则最终得到待编码的信息比特：
 
 $$
 u_{0}^{7}=\left[ 0,0,0,{i_{0}},0,{i_{1}},{i_{2}},{i_{3}} \right]=\left[ 0,0,0,1,0,1,1,1 \right]

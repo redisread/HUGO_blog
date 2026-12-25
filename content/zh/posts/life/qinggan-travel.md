@@ -18,15 +18,7 @@ tocLevels:
   - h2
   - h3
   - h4
-libraries:
-  - katex
-  - mathjax
-  - mermaid
-  - chart
-  - flowchartjs
-  - msc
-  - viz
-  - wavedrom
+libraries: []
 tags:
   - 旅行
   - 青海

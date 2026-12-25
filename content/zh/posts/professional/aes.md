@@ -8,9 +8,7 @@ enableToc: true
 enableTocContent: false
 authorEmoji: 👻
 image: https://i.loli.net/2020/04/03/328xKkTg7YDQZXt.png
-libraries:
-- katex
-- mathjax
+libraries: [katex]
 tags:
 - AES
 - 密码学

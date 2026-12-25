@@ -1,0 +1,13 @@
+{
+  "name": "image-opt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generate responsive WebP derivatives for cos.jiahongw.com images, upload them to R2 under opt/, and write data/imgv.json for Hugo templates.",
+  "scripts": {
+    "optimize": "node optimize-images.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

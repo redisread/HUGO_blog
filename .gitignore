@@ -23,3 +23,4 @@ textgenerator/*
 
 .validation/
 .build/
+tools/*/node_modules/

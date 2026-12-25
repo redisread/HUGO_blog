@@ -1,0 +1,23 @@
+{{- /* 正文图片：对已生成优化 WebP 派生图的远程图片输出响应式 srcset。
+       data/imgv.json 由 tools/image-opt 生成；未收录的图片保持原始 <img> 输出。 */ -}}
+{{- $src := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $m := false -}}
+{{- with hugo.Data.imgv -}}{{- $m = index . $src -}}{{- end -}}
+{{- if $m -}}
+  {{- $v := $m.v -}}
+  {{- $default := $src -}}
+  {{- $full := $src -}}
+  {{- $srcset := slice -}}
+  {{- range $width := slice "480" "960" "1600" -}}
+    {{- with index $v $width -}}
+      {{- $srcset = $srcset | append (printf "%s %sw" . $width) -}}
+      {{- $default = . -}}
+      {{- $full = . -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $default }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 769px) calc(100vw - 2rem), 800px"{{ end }} data-src="{{ $full }}" width="{{ $m.w }}" height="{{ $m.h }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}>
+{{- end -}}

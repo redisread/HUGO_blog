@@ -15,7 +15,7 @@ author: VictorHong
 authorEmoji: 🪶
 authorImageUrl:
 tocLevels: ["h1","h2", "h3", "h4"]
-libraries: [katex, mathjax, mermaid, chart, flowchartjs, msc, viz, wavedrom]
+libraries: []
 tags: ["AI","MCP"]
 series: []
 categories: ["AI编程"]

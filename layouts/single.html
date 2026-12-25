@@ -55,6 +55,7 @@
   var toc = JSON.parse({{ $toc | jsonify }});
   var tocPosition = JSON.parse({{ $tocPosition | jsonify }});
 
+  document.addEventListener('DOMContentLoaded', function () {
   var singleMainElem = document.querySelector('.single__main');
   var singleSideElem = document.querySelector('.single__side');
 
@@ -106,6 +107,7 @@
     setup: function () { },
     deferSetup: true,
     destroy: function () { },
+  });
   });
 </script>
 {{ partial "script/single-script" . }}

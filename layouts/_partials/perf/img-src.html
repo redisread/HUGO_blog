@@ -1,0 +1,13 @@
+{{- /* 返回原始远程图片在指定宽度下的优化 WebP 地址；没有对应派生图时回退原地址。
+     参数: (dict "src" $url "w" "480") */ -}}
+{{- $src := .src -}}
+{{- $w := printf "%v" (.w | default "480") -}}
+{{- $out := $src -}}
+{{- with hugo.Data.imgv -}}
+  {{- with index . $src -}}
+    {{- with index .v $w -}}
+      {{- $out = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

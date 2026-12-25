@@ -11,6 +11,7 @@
 
 - 封面使用 `image` 字段：远程图片填写公开 URL；统一使用远程图片 URL（必要上传到远程 cos ），不要使用本地图片。
 - 正文图片优先使用图床；上传到 cos 时，先读 [r2-uploader](.agents/skills/r2-uploader/SKILL.md)，按技能执行并使用返回的公开 URL。
+- 新增或更换 `cos.jiahongw.com` 图片后，运行 [图片优化脚本](docs/image-optimization.md) 生成响应式 WebP 副本并更新 `data/imgv.json`。
 
 ## 验证与部署
 

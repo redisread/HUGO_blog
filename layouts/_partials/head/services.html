@@ -1,0 +1,62 @@
+{{- /* 统计脚本延迟到页面加载完成后的空闲时间或首次交互再加载：
+       不阻塞首屏渲染，也避免国内网络下 gtag 等第三方请求拖慢页面。 */ -}}
+{{- $ga := site.Config.Services.GoogleAnalytics.ID -}}
+{{- $baidu := site.Params.baiduAnalytics -}}
+{{- $busuanzi := site.Params.enableBusuanzi -}}
+<script>
+(function () {
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+{{- with $ga }}
+    (function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
+      document.head.appendChild(s);
+    })();
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', '{{ . }}');
+{{- end }}
+{{- with $baidu }}
+    (function () {
+      var hm = document.createElement('script');
+      hm.async = true;
+      hm.src = 'https://hm.baidu.com/hm.js?{{ . }}';
+      document.head.appendChild(hm);
+    })();
+{{- end }}
+{{- if $busuanzi }}
+    (function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+      document.head.appendChild(s);
+    })();
+{{- end }}
+  }
+  var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+  function onInteract() {
+    events.forEach(function (e) { window.removeEventListener(e, onInteract); });
+    load();
+  }
+  events.forEach(function (e) {
+    window.addEventListener(e, onInteract, { passive: true, once: true });
+  });
+  function idle() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(load, { timeout: 4000 });
+    } else {
+      setTimeout(load, 2500);
+    }
+  }
+  if (document.readyState === 'complete') {
+    idle();
+  } else {
+    window.addEventListener('load', function () { setTimeout(idle, 2500); });
+  }
+})();
+</script>

@@ -8,9 +8,7 @@ enableToc: true
 enableTocContent: false
 authorEmoji: 👻
 image:  https://i.loli.net/2020/05/06/g6cJXue3kVqS2WT.png
-libraries:
-- katex
-- mathjax
+libraries: [katex]
 tags:
 - rsa
 - 密码学
