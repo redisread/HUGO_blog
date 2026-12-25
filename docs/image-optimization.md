@@ -9,8 +9,9 @@
 3. Hugo 模板按清单输出 `srcset` + `sizes`：
    - `layouts/_markup/render-image.html`：Markdown 正文图片（`loading="lazy"`、`decoding="async"`，带 `width`/`height` 防抖动）。
    - `layouts/_partials/summary/classic.html`：首页文章卡片封面（480w）。
-   - `layouts/gallery/single.html`：相册网格（480/960/1600w，`data-src` 指向 1600w 原比例大图，PhotoSwipe 打开时加载）。
+   - `layouts/gallery/single.html`：相册网格（480/960/1600w，`data-src` 指向 1600w 原比例大图，点开大图时加载）。
    - `layouts/_partials/perf/img-src.html`：按宽度查清单的公共 partial。
+   - `layouts/_shortcodes/img.html`、`layouts/_shortcodes/featuredImage.html`、`layouts/_shortcodes/responsive-img.html`：正文 `{{< img >}}`、封面 `{{< featuredImage >}}` 及其他 shortcode 中的 cos 图片。
 4. 清单中没有的 URL 原样输出原图，不影响现有内容。
 
 ## 新增图片后刷新清单

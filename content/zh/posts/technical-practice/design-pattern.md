@@ -544,7 +544,7 @@ ConcreateDecratorB --|> Decrator : 继承
 
 1. Java IO类库（InputStream、OutputStream）
 
-   <img src="https://cos.jiahongw.com/uPic/image-20220109160325214.png" alt="image-20220109160325214" style="zoom:50%;" />
+   ![image-20220109160325214](https://cos.jiahongw.com/uPic/image-20220109160325214.png)
 
 2. 在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。
 
