@@ -1,2 +1,14 @@
 <link rel="preconnect" href="https://cos.jiahongw.com" crossorigin>
 <link rel="dns-prefetch" href="https://cos.jiahongw.com">
+<link rel="preconnect" href="https://cdn.staticfile.org" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{{- /* 霞鹜文楷：沿用原 CDN 源，改为非阻塞加载（原 @import 会阻塞渲染 3–5 秒）。
+       字体 CSS 自带 font-display: swap，文字先用系统字体显示，字体就绪后切换。 */}}
+<link rel="stylesheet" href="https://cdn.staticfile.org/lxgw-wenkai-webfont/1.6.0/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.6.0/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.0.0/style.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.staticfile.org/lxgw-wenkai-webfont/1.6.0/style.css">
+  <link rel="stylesheet" href="https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.6.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.0.0/style.css">
+</noscript>
