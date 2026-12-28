@@ -8,3 +8,10 @@
 <noscript>
   <link rel="stylesheet" href="https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.6.0/lxgwwenkaiscreen.css">
 </noscript>
+
+{{ if hasPrefix .RelPermalink "/memos/" }}
+  {{ $memosCSS := resources.Get "css/bb-lmm-mk.css" | resources.Minify | resources.Fingerprint }}
+  {{ $memosJS := resources.Get "js/bb-lmm-mk.js" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $memosCSS.RelPermalink }}">
+  <script defer src="{{ $memosJS.RelPermalink }}"></script>
+{{ end }}
