@@ -9,16 +9,16 @@ homeHeaderType = "img" # text, img, slide
 hideHomeHeaderWhenMobile = false
 
 # 设置自定义的样式：custom_css = ["scss/custom.scss"] and then make file at root/assets/scss/custom.scss
-custom_css = ["scss/custom.scss", "css/bb-lmm-mk.css"]
+custom_css = ["scss/custom.scss"]
 
 # 设置自定义的脚本：custom_js = ["js/custom.js"] and then make file at root/assets/js/custom.js
-custom_js = ["js/custom.js", "js/bb-lmm-mk.js"]
+custom_js = ["js/custom.js"]
 
 # 使用图标初始化
 useFaviconGenerator = true # https://www.favicon-generator.org/
 
 # 主题选项
-themeOptions = ["dark", "light", "hacker", "solarized", "kimbie"]
+themeOptions = ["dark", "light", "solarized"]
 # 允许切换主题
 enableThemeChange = true
 # 不允许出现在首页的页面类型

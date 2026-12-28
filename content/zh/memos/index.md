@@ -23,8 +23,3 @@ showSocialLinks: false
     domId: '',//默认为 <div id="bber"></div>
   }
 </script>
-<!-- 添加到静态文件CSS -->
-<script src="https://fastly.jsdelivr.net/gh/Tokinx/ViewImage/view-image.min.js"></script>
-<script src="https://fastly.jsdelivr.net/gh/Tokinx/Lately/lately.min.js"></script>
-
-
