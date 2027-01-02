@@ -16,4 +16,4 @@
 
 ## 📄 License
 
-除另有说明外，本博客原创内容采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可协议。© 2026 VictorHong
+除另有说明外，本博客原创内容采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可协议。© 2027 VictorHong
